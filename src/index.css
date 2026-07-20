@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Orbitron", sans-serif;
+
+  --color-brand-bg: #09090b;
+  --color-brand-surface: #18181b;
+  --color-brand-surface-hover: #27272a;
+  --color-brand-border: #27272a;
+  --color-brand-border-focus: #3f3f46;
+  --color-brand-text-muted: #a1a1aa;
+  --color-brand-text-weak: #71717a;
+  --color-brand-primary: #ffffff;
+  --color-brand-primary-hover: #fafafa;
+  --color-brand-accent: #22c55e;
+  --color-brand-accent-hover: #16a34a;
+  --color-brand-accent-glow: rgba(34, 197, 94, 0.15);
+}
+
+/* Custom global styles for AutoNova Dashboard */
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Custom minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #18181b;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22c55e;
+  }
+}
+
+/* Custom premium utility animations and layouts */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium micro-shadows */
+.shadow-premium {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px var(--color-brand-border);
+}
+
+.shadow-premium-hover {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-premium-hover:hover {
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.6), 0 0 0 1px var(--color-brand-border-focus);
+  transform: translateY(-1px);
+}
+
+.shadow-premium-focus {
+  box-shadow: 0 0 0 2px var(--color-brand-accent-glow), 0 0 0 1px var(--color-brand-accent);
+}

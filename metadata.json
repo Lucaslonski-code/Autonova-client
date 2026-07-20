@@ -1,0 +1,6 @@
+{
+  "name": "AutoNova Client",
+  "description": "High-performance business automation, client management, and scheduling platform for the AutoNova ecosystem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
