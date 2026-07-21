@@ -1,0 +1,34 @@
+
+name: Build Frontend
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.14"
+
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+
+      - name: Verificar TypeScript
+        run: bun run lint
+
+      - name: Gerar build de produção
+        run: bun run build
+
