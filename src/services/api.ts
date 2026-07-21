@@ -15,7 +15,7 @@ import {
   Appointment, Integration, Block, Availability, Product, Order
 } from '../types';
 
-const BASE_URL = '/api';
+const BASE_URL = 'https://api.autonovasoftware.com/api';
 
 class ApiService {
   private get token(): string | null {
@@ -94,7 +94,7 @@ class ApiService {
   async getPerfil(): Promise<{ usuarioId: string; empresaId: string; role: AccountRole; segmento: CompanySegment; modulos: { agenda: boolean; pedidos: boolean } } | null> {
     if (!this.token) return null;
     try {
-      const response = await fetch('/perfil', {
+ const response = await fetch('https://api.autonovasoftware.com/perfil', {
         headers: { Authorization: `Bearer ${this.token}` }
       });
       if (response.status === 401) {
