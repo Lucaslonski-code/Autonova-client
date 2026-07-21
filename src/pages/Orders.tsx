@@ -23,7 +23,7 @@ export const OrdersPage: React.FC = () => {
   const [clients, setClients] = useState<Client[]>([]);
   const [search, setSearch] = useState('');
   const [isLoading, setIsLoading] = useState(true);
-  
+
   // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingOrder, setEditingOrder] = useState<Order | null>(null);
@@ -184,7 +184,7 @@ export const OrdersPage: React.FC = () => {
     }
   };
 
-  const filteredOrders = orders.filter(o => 
+  const filteredOrders = orders.filter(o =>
     (o.clientName || '').toLowerCase().includes(search.toLowerCase()) ||
     (o.notes || '').toLowerCase().includes(search.toLowerCase()) ||
     o.items.some(item => (item.productName || '').toLowerCase().includes(search.toLowerCase()))
@@ -306,12 +306,17 @@ export const OrdersPage: React.FC = () => {
         <form onSubmit={handleFormSubmit} className="space-y-4 font-sans text-xs">
           <div>
             <label className="block text-xs font-semibold text-brand-text-muted mb-1">Cliente</label>
-            <Select value={selectedClientId} onChange={e => setSelectedClientId(e.target.value)}>
-              <option value="">Selecione um cliente...</option>
-              {clients.map(c => (
-                <option key={c.id} value={c.id}>{c.name} ({c.phone})</option>
-              ))}
-            </Select>
+            <Select
+              value={selectedClientId}
+              onChange={e => setSelectedClientId(e.target.value)}
+              options={[
+                { value: '', label: 'Selecione um cliente' },
+                ...clients.map(client => ({
+                  value: client.id,
+                  label: client.name,
+                })),
+              ]}
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -321,13 +326,17 @@ export const OrdersPage: React.FC = () => {
             </div>
             <div>
               <label className="block text-xs font-semibold text-brand-text-muted mb-1">Status</label>
-              <Select value={status} onChange={e => setStatus(e.target.value as any)}>
-                <option value="received">Recebido</option>
-                <option value="preparing">Em Preparo</option>
-                <option value="shipped">Saiu para Entrega</option>
-                <option value="delivered">Entregue</option>
-                <option value="canceled">Cancelado</option>
-              </Select>
+              <Select
+                value={status}
+                onChange={e => setStatus(e.target.value as typeof status)}
+                options={[
+                  { value: 'received', label: 'Recebido' },
+                  { value: 'preparing', label: 'Preparando' },
+                  { value: 'shipped', label: 'Enviado' },
+                  { value: 'delivered', label: 'Entregue' },
+                  { value: 'canceled', label: 'Cancelado' },
+                ]}
+              />
             </div>
           </div>
 
@@ -345,12 +354,16 @@ export const OrdersPage: React.FC = () => {
                 {orderItems.map((item, index) => (
                   <div key={index} className="flex gap-2 items-center">
                     <div className="flex-1">
-                      <Select value={item.productId} onChange={e => handleItemChange(index, 'productId', e.target.value)}>
-                        <option value="">Selecione o produto...</option>
-                        {products.map(p => (
-                          <option key={p.id} value={p.id}>{p.name} - {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(p.price)}</option>
-                        ))}
-                      </Select>
+                      <Select
+                        value={item.productId}
+                        onChange={e =>
+                          handleItemChange(index, 'productId', e.target.value)
+                        }
+                        options={products.map(product => ({
+                          value: product.id,
+                          label: product.name,
+                        }))}
+                      />
                     </div>
                     <div className="w-16">
                       <Input type="number" value={item.quantity} onChange={e => handleItemChange(index, 'quantity', e.target.value)} min={1} placeholder="Qtd" />
