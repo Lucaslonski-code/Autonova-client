@@ -3,32 +3,43 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ZodSchema } from 'zod';
+import type {
+  FieldErrors,
+  FieldValues,
+  Resolver,
+} from 'react-hook-form';
+import { z } from 'zod';
 
-export const zodResolver = (schema: ZodSchema) => {
-  return async (values: any) => {
-    try {
-      const data = schema.parse(values);
+export const zodResolver = <T extends FieldValues>(
+  schema: z.ZodType<T>
+): Resolver<T> => {
+  return async (values) => {
+    const result = schema.safeParse(values);
+
+    if (result.success) {
       return {
-        values: data,
+        values: result.data,
         errors: {},
       };
-    } catch (error: any) {
-      const formattedErrors: Record<string, { message: string }> = {};
-      
-      if (error.errors) {
-        error.errors.forEach((err: any) => {
-          const path = err.path.join('.');
-          formattedErrors[path] = {
-            message: err.message,
-          };
-        });
-      }
-
-      return {
-        values: {},
-        errors: formattedErrors,
-      };
     }
+
+    const errors: FieldErrors<T> = {};
+
+    for (const issue of result.error.issues) {
+      const path = issue.path.join('.');
+
+      if (path) {
+        errors[path as keyof T] = {
+          type: 'validation',
+          message: issue.message,
+        } as never;
+      }
+    }
+
+    return {
+      values: {} as Record<string, never>,
+      errors,
+    };
   };
 };
+
