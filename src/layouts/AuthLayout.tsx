@@ -19,14 +19,14 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         <div className="absolute top-10 right-10 w-44 h-44 bg-white/5 rounded-full blur-3xl pointer-events-none" />
         
         {/* Top brand */}
-        <div className="flex items-center gap-3">
+        <a href="https://autonovasoftware.com" className="flex items-center gap-3 w-fit">
           <div className="w-8 h-8 bg-white rounded-md flex items-center justify-center shrink-0">
             <div className="w-4 h-4 border-2 border-black rotate-45"></div>
           </div>
           <span className="font-semibold text-lg tracking-tight text-white font-display">
             AutoNova
           </span>
-        </div>
+        </a>
 
         {/* Dynamic highlights */}
         <div className="flex flex-col gap-8 max-w-sm">
@@ -80,14 +80,14 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
       <div className="flex-1 flex flex-col justify-center items-center px-6 py-12 md:px-12 bg-[#09090b] relative">
         <div className="w-full max-w-sm flex flex-col gap-6">
           {/* Logo on Mobile */}
-          <div className="flex md:hidden items-center justify-center gap-3 mb-2">
+          <a href="https://autonovasoftware.com" className="flex md:hidden items-center justify-center gap-3 mb-2">
             <div className="w-8 h-8 bg-white rounded-md flex items-center justify-center shrink-0">
               <div className="w-4 h-4 border-2 border-black rotate-45"></div>
             </div>
             <span className="font-semibold text-lg tracking-tight text-white font-display">
               AutoNova
             </span>
-          </div>
+          </a>
 
           {children}
         </div>
