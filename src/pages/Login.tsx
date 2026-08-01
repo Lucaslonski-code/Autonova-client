@@ -27,8 +27,8 @@ export const LoginPage: React.FC = () => {
   } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: 'carlos.alberto@autonova.com',
-      password: 'password123',
+      email: '',
+      password: '',
     }
   });
 
