@@ -152,7 +152,7 @@ export const UsersPage: React.FC = () => {
             placeholder="Filtrar por nome..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="flex-1 bg-transparent border-none text-xs text-brand-primary outline-none placeholder:text-[#525866] w-full"
+            className="flex-1 bg-transparent border-none text-xs text-brand-primary outline-none placeholder:text-brand-text-weak w-full"
           />
         </div>
       </Card>

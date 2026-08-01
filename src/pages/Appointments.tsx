@@ -263,7 +263,7 @@ export const AppointmentsPage: React.FC = () => {
                     w-full text-left px-3 py-2 text-xs font-semibold rounded-md transition-all
                     ${statusFilter === opt.id
                       ? 'bg-brand-border/40 text-brand-primary font-bold'
-                      : 'text-brand-text-muted hover:text-brand-primary hover:bg-[#18181b]/50'}
+                      : 'text-brand-text-muted hover:text-brand-primary hover:bg-brand-surface/50'}
                   `}
                 >
                   {opt.label}

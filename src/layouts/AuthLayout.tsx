@@ -12,9 +12,9 @@ interface AuthLayoutProps {
 
 export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   return (
-    <div className="min-h-screen w-full bg-[#09090b] flex flex-col md:flex-row font-sans animate-fade-in">
+    <div className="min-h-screen w-full bg-brand-bg flex flex-col md:flex-row font-sans animate-fade-in">
       {/* Left Column - Product benefits (Visible on Desktop) */}
-      <div className="hidden md:flex md:w-[45%] lg:w-[40%] border-r border-brand-border bg-[#09090b] flex-col justify-between p-12 select-none relative overflow-hidden">
+      <div className="hidden md:flex md:w-[45%] lg:w-[40%] border-r border-brand-border bg-brand-bg flex-col justify-between p-12 select-none relative overflow-hidden">
         {/* Ambient grid or light blur */}
         <div className="absolute top-10 right-10 w-44 h-44 bg-white/5 rounded-full blur-3xl pointer-events-none" />
         
@@ -77,7 +77,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
       </div>
 
       {/* Right Column - Form container */}
-      <div className="flex-1 flex flex-col justify-center items-center px-6 py-12 md:px-12 bg-[#09090b] relative">
+      <div className="flex-1 flex flex-col justify-center items-center px-6 py-12 md:px-12 bg-brand-bg relative">
         <div className="w-full max-w-sm flex flex-col gap-6">
           {/* Logo on Mobile */}
           <a href="https://autonovasoftware.com" className="flex md:hidden items-center justify-center gap-3 mb-2">

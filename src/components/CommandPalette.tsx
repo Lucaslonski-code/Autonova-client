@@ -73,7 +73,7 @@ export const CommandPalette: React.FC = () => {
       {/* Palette Card */}
       <div className="relative w-full max-w-xl bg-brand-surface border border-brand-border rounded-xl shadow-2xl flex flex-col overflow-hidden z-10 animate-fade-in max-h-[50vh]">
         {/* Search input bar */}
-        <div className="flex items-center gap-3 px-4 border-b border-brand-border h-12 shrink-0 bg-[#18181b]">
+        <div className="flex items-center gap-3 px-4 border-b border-brand-border h-12 shrink-0 bg-brand-surface">
           <Search size={16} className="text-brand-text-muted" />
           <input
             ref={inputRef}
@@ -81,7 +81,7 @@ export const CommandPalette: React.FC = () => {
             onChange={(e) => setQuery(e.target.value)}
             type="text"
             placeholder="Digite um comando ou navegação..."
-            className="flex-1 bg-transparent border-none text-sm text-brand-primary outline-none placeholder:text-[#525866]"
+            className="flex-1 bg-transparent border-none text-sm text-brand-primary outline-none placeholder:text-brand-text-weak"
           />
           <div className="flex items-center gap-1 bg-brand-border/40 px-1.5 py-0.5 rounded text-[10px] font-bold text-brand-text-muted font-mono select-none">
             ESC
@@ -109,7 +109,7 @@ export const CommandPalette: React.FC = () => {
                         item.action();
                         setIsOpen(false);
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2 text-xs rounded-md text-brand-text-muted hover:text-brand-primary hover:bg-[#1C1D21] transition-all duration-100 text-left"
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs rounded-md text-brand-text-muted hover:text-brand-primary hover:bg-brand-surface-hover transition-all duration-100 text-left"
                     >
                       <div className="flex items-center gap-2.5">
                         <span className="opacity-80">{item.icon}</span>
@@ -131,7 +131,7 @@ export const CommandPalette: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="border-t border-brand-border bg-[#0E0F11] px-4 py-2.5 flex items-center justify-between text-[10px] text-brand-text-muted/60 select-none font-mono">
+        <div className="border-t border-brand-border bg-brand-bg px-4 py-2.5 flex items-center justify-between text-[10px] text-brand-text-muted/60 select-none font-mono">
           <div className="flex items-center gap-1.5">
             <Command size={10} />
             <span>+ K para fechar</span>

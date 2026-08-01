@@ -15,10 +15,10 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className = '', variant = 'primary', size = 'md', isLoading, leftIcon, rightIcon, children, disabled, ...props }, ref) => {
-    const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-[12px] transition-all duration-200 ease-in-out focus:outline-none focus:ring-1 focus:ring-brand-accent disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]';
+    const baseStyles = 'inline-flex items-center justify-center font-button font-semibold rounded-[12px] transition-all duration-200 ease-in-out focus:outline-none focus:ring-1 focus:ring-brand-accent disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]';
     
     const variants = {
-      primary: 'bg-brand-accent text-[#09090b] hover:bg-brand-accent-hover active:bg-brand-accent-hover/90 shadow-sm border border-brand-accent focus:ring-brand-accent/30',
+      primary: 'bg-brand-accent text-brand-bg hover:bg-brand-accent-hover active:bg-brand-accent-hover/90 shadow-sm border border-brand-accent focus:ring-brand-accent/30',
       secondary: 'bg-brand-surface text-white hover:bg-brand-surface-hover hover:border-brand-border-focus border border-brand-border active:border-brand-border-focus focus:ring-white/20',
       outline: 'bg-transparent text-white border border-brand-border hover:bg-brand-surface hover:border-brand-border-focus focus:ring-white/20',
       ghost: 'bg-transparent text-brand-text-muted hover:text-white hover:bg-brand-surface-hover focus:ring-white/10',

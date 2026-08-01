@@ -22,7 +22,7 @@ export const Table: React.FC<TableProps> = ({ children, className = '' }) => {
 
 export const THead: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
-    <thead className="bg-[#18181b] border-b border-brand-border text-xs text-brand-text-muted font-medium select-none font-mono uppercase tracking-wider">
+    <thead className="bg-brand-surface border-b border-brand-border text-xs text-brand-text-muted font-medium select-none font-mono uppercase tracking-wider">
       {children}
     </thead>
   );

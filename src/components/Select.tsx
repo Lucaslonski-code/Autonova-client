@@ -40,7 +40,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
             disabled={disabled}
             className={`
               w-full h-[44px] pl-4 pr-10 py-2 text-sm rounded-[12px]
-              bg-[#18181b] text-white border border-brand-border
+              bg-brand-surface text-white border border-brand-border
               transition-all duration-200 ease-in-out outline-none appearance-none
               ${
                 error
@@ -57,7 +57,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                   <option
                     key={opt.value}
                     value={opt.value}
-                    className="bg-[#18181b] text-white"
+                    className="bg-brand-surface text-white"
                   >
                     {opt.label}
                   </option>

@@ -34,9 +34,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             disabled={disabled}
             className={`
               w-full h-[44px] px-4 py-2 text-sm rounded-[12px] 
-              bg-[#18181b] text-white border border-brand-border
+              bg-brand-surface text-white border border-brand-border
               transition-all duration-200 ease-in-out outline-none
-              placeholder:text-[#525866]
+              placeholder:text-brand-text-weak
               ${leftIcon ? 'pl-11' : ''} 
               ${rightIcon ? 'pr-11' : ''}
               ${error ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/20' : 'focus:border-brand-accent focus:ring-1 focus:ring-brand-accent/20'}

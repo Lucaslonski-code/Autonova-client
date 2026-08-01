@@ -69,11 +69,11 @@ export const AppRoutes: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="fixed inset-0 bg-[#0B0C0E] flex flex-col items-center justify-center gap-3.5 select-none font-sans z-[999]">
+      <div className="fixed inset-0 bg-brand-bg flex flex-col items-center justify-center gap-3.5 select-none font-sans z-[999]">
         <div className="w-8 h-8 rounded bg-brand-primary flex items-center justify-center text-brand-bg font-extrabold text-sm font-display tracking-tight animate-pulse">
           AN
         </div>
-        <p className="text-[10px] text-[#8E939E] font-mono uppercase tracking-wider">Conectando ao ecossistema AutoNova...</p>
+        <p className="text-[10px] text-brand-text-muted font-mono uppercase tracking-wider">Conectando ao ecossistema AutoNova...</p>
       </div>
     );
   }
@@ -148,11 +148,11 @@ export const AppRoutes: React.FC = () => {
   // redirecionamento efetivo da URL/estado de navegação.
   if (!isAuthenticated) {
     return (
-      <div className="fixed inset-0 bg-[#0B0C0E] flex flex-col items-center justify-center gap-3.5 select-none font-sans z-[999]">
+      <div className="fixed inset-0 bg-brand-bg flex flex-col items-center justify-center gap-3.5 select-none font-sans z-[999]">
         <div className="w-8 h-8 rounded bg-brand-primary flex items-center justify-center text-brand-bg font-extrabold text-sm font-display tracking-tight animate-pulse">
           AN
         </div>
-        <p className="text-[10px] text-[#8E939E] font-mono uppercase tracking-wider">Redirecionando para o login...</p>
+        <p className="text-[10px] text-brand-text-muted font-mono uppercase tracking-wider">Redirecionando para o login...</p>
       </div>
     );
   }

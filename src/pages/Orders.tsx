@@ -225,7 +225,7 @@ export const OrdersPage: React.FC = () => {
             <TableSkeleton cols={6} rows={3} />
           ) : filteredOrders.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#18181b] border border-brand-border flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center mb-4">
                 <ShoppingCart size={20} className="text-brand-text-muted" />
               </div>
               <h3 className="text-sm font-semibold text-white">Nenhum pedido cadastrado</h3>

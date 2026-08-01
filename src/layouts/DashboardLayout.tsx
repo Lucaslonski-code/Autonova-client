@@ -72,7 +72,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       <CommandPalette />
 
       {/* --- SIDEBAR (Desktop) --- */}
-      <aside className="hidden lg:flex w-64 border-r border-brand-border bg-[#111827] rounded-r-[24px] flex-col justify-between shrink-0 select-none">
+      <aside className="hidden lg:flex w-64 border-r border-brand-border bg-brand-chrome rounded-r-[24px] flex-col justify-between shrink-0 select-none">
         <div className="flex flex-col flex-1 py-5">
           {/* Brand Logo Header */}
           <div className="px-6 pb-5 flex items-center gap-3">
@@ -84,8 +84,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
           {/* Active company indicator (não interativo — o backend não suporta múltiplas empresas por conta) */}
           <div className="px-4 mb-6">
-            <div className="w-full flex items-center gap-2.5 p-2 rounded-lg bg-[#18181b] border border-brand-border min-w-0">
-              <div className="w-6 h-6 rounded bg-brand-accent flex items-center justify-center text-[#09090b] font-extrabold text-xs font-display shrink-0">
+            <div className="w-full flex items-center gap-2.5 p-2 rounded-lg bg-brand-surface border border-brand-border min-w-0">
+              <div className="w-6 h-6 rounded bg-brand-accent flex items-center justify-center text-brand-bg font-extrabold text-xs font-display shrink-0">
                 {activeCompany?.name.charAt(0) || 'A'}
               </div>
               <div className="flex flex-col min-w-0 leading-tight">
@@ -106,8 +106,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                   className={`
                     w-full flex items-center justify-between px-3.5 py-2.5 rounded-md text-xs font-medium transition-all duration-150 text-left group
                     ${isActive
-                      ? 'bg-[#18181b] text-white font-semibold border border-brand-border'
-                      : 'text-brand-text-muted hover:text-brand-primary hover:bg-[#18181b]/50'}
+                      ? 'bg-brand-surface text-white font-semibold border border-brand-border'
+                      : 'text-brand-text-muted hover:text-brand-primary hover:bg-brand-surface/50'}
                   `}
                 >
                   <div className="flex items-center gap-3">
@@ -128,7 +128,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
         </div>
 
         {/* User profile footer section */}
-        <div className="p-4 border-t border-brand-border bg-[#111827] relative">
+        <div className="p-4 border-t border-brand-border bg-brand-chrome relative">
           <button
             onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
             className="w-full flex items-center justify-between p-1.5 rounded-lg hover:bg-brand-surface-hover/40 transition-all text-left"
@@ -147,17 +147,17 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
           {/* User Options Dropdown */}
           {isUserDropdownOpen && (
-            <div className="absolute bottom-full left-4 right-4 mb-2 z-40 bg-[#18181b] border border-brand-border rounded-lg shadow-2xl py-1 animate-fade-in">
+            <div className="absolute bottom-full left-4 right-4 mb-2 z-40 bg-brand-surface border border-brand-border rounded-lg shadow-2xl py-1 animate-fade-in">
               <button
                 onClick={() => { navigateTo('profile'); setIsUserDropdownOpen(false); }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-brand-text-muted hover:text-brand-primary hover:bg-[#27272a]/40 transition-all text-left"
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-brand-text-muted hover:text-brand-primary hover:bg-brand-surface-hover/40 transition-all text-left"
               >
                 <UserCircle size={14} />
                 <span>Meu Perfil</span>
               </button>
               <button
                 onClick={() => { navigateTo('settings'); setIsUserDropdownOpen(false); }}
-                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-brand-text-muted hover:text-brand-primary hover:bg-[#27272a]/40 transition-all text-left"
+                className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium text-brand-text-muted hover:text-brand-primary hover:bg-brand-surface-hover/40 transition-all text-left"
               >
                 <Settings size={14} />
                 <span>Configurações</span>
@@ -179,7 +179,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       {isSidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsSidebarOpen(false)} />
-          <aside className="relative w-72 h-full bg-[#111827] rounded-r-[24px] border-r border-brand-border flex flex-col justify-between py-6 px-4 animate-fade-in">
+          <aside className="relative w-72 h-full bg-brand-chrome rounded-r-[24px] border-r border-brand-border flex flex-col justify-between py-6 px-4 animate-fade-in">
             <div className="flex flex-col gap-6">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
@@ -194,7 +194,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
               </div>
 
               {/* Active Company info on Mobile */}
-              <div className="p-3 bg-[#18181b] border border-brand-border rounded-lg">
+              <div className="p-3 bg-brand-surface border border-brand-border rounded-lg">
                 <div className="text-[10px] text-brand-text-muted/60 uppercase font-mono font-bold">Empresa Ativa</div>
                 <div className="text-xs font-bold text-brand-primary mt-1">{activeCompany?.name}</div>
               </div>
@@ -209,7 +209,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
                       onClick={() => { navigateTo(item.id as PageName); setIsSidebarOpen(false); }}
                       className={`
                         w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs font-medium transition-all text-left
-                        ${isActive ? 'bg-[#18181b] text-white font-bold border border-brand-border' : 'text-brand-text-muted hover:text-white hover:bg-[#18181b]/50'}
+                        ${isActive ? 'bg-brand-surface text-white font-bold border border-brand-border' : 'text-brand-text-muted hover:text-white hover:bg-brand-surface/50'}
                       `}
                     >
                       {item.icon}
@@ -236,7 +236,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
       <div className="flex-1 flex flex-col min-w-0 max-h-screen overflow-y-auto">
 
         {/* --- TOPBAR --- */}
-        <header className="h-[72px] border-b border-brand-border bg-[#09090b] flex items-center justify-between px-4 lg:px-6 shrink-0 sticky top-0 z-30 select-none">
+        <header className="h-[72px] border-b border-brand-border bg-brand-bg flex items-center justify-between px-4 lg:px-6 shrink-0 sticky top-0 z-30 select-none">
           <div className="flex items-center gap-4">
             <button
               onClick={() => setIsSidebarOpen(true)}
@@ -248,11 +248,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
             {/* Quick Command search block (Stripe/Raycast Style) */}
             <div
               onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { metaKey: true, key: 'k' }))}
-              className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#18181b] border border-brand-border hover:border-brand-border-focus text-brand-text-muted hover:text-brand-primary transition-all cursor-pointer text-xs w-60 select-none"
+              className="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-brand-surface border border-brand-border hover:border-brand-border-focus text-brand-text-muted hover:text-brand-primary transition-all cursor-pointer text-xs w-60 select-none"
             >
               <Search size={13} className="shrink-0" />
               <span className="flex-1 text-[11px] text-brand-text-muted">Procurar comando...</span>
-              <div className="flex items-center gap-0.5 bg-[#27272a] px-1.5 py-0.5 rounded text-[9px] font-bold font-mono text-brand-text-muted">
+              <div className="flex items-center gap-0.5 bg-brand-surface-hover px-1.5 py-0.5 rounded text-[9px] font-bold font-mono text-brand-text-muted">
                 <span>⌘</span><span>K</span>
               </div>
             </div>

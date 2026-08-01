@@ -161,7 +161,7 @@ export const AiCenterPage: React.FC = () => {
       {/* STRATEGIC PIPELINES ROW */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {executivePipelines.map((pipe, idx) => (
-          <Card key={idx} className="bg-gradient-to-b from-brand-surface to-[#0e0f11] border-brand-border/60 hover:border-blue-500/30 transition-all duration-300">
+          <Card key={idx} className="bg-gradient-to-b from-brand-surface to-brand-bg border-brand-border/60 hover:border-blue-500/30 transition-all duration-300">
             <div className="flex justify-between items-start">
               <div className="flex flex-col">
                 <span className="text-[10px] font-bold text-brand-text-muted font-mono uppercase tracking-wider">{pipe.title}</span>
@@ -187,8 +187,8 @@ export const AiCenterPage: React.FC = () => {
         <div className="lg:col-span-2 flex flex-col gap-6">
           
           {/* Executive Memorandum Container */}
-          <Card className="bg-[#121316] border-brand-border shadow-2xl overflow-hidden flex flex-col justify-between min-h-[420px]">
-            <div className="border-b border-brand-border/40 px-6 py-4 bg-[#18181b]/60 flex items-center justify-between">
+          <Card className="bg-brand-surface border-brand-border shadow-2xl overflow-hidden flex flex-col justify-between min-h-[420px]">
+            <div className="border-b border-brand-border/40 px-6 py-4 bg-brand-surface/60 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="p-1.5 rounded bg-blue-500/10 border border-blue-500/20 text-blue-400">
                   <Cpu size={14} />
@@ -274,7 +274,7 @@ export const AiCenterPage: React.FC = () => {
             </CardContent>
 
             {/* Input Bar inside Memo container */}
-            <div className="p-4 border-t border-brand-border/40 bg-[#151619] flex items-center gap-3">
+            <div className="p-4 border-t border-brand-border/40 bg-brand-bg flex items-center gap-3">
               <div className="relative flex-1">
                 <input
                   type="text"
@@ -283,7 +283,7 @@ export const AiCenterPage: React.FC = () => {
                   placeholder="Formular diretriz corporativa (Ex: Como alavancar margem do trimestre?)"
                   disabled={isPending}
                   onKeyDown={(e) => e.key === 'Enter' && handleQuery(prompt)}
-                  className="w-full bg-[#1b1c20] border border-brand-border rounded-[12px] h-[44px] pl-4 pr-12 text-xs text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 placeholder:text-brand-text-weak transition-all"
+                  className="w-full bg-brand-surface border border-brand-border rounded-[12px] h-[44px] pl-4 pr-12 text-xs text-white outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20 placeholder:text-brand-text-weak transition-all"
                 />
                 <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-brand-text-weak font-bold select-none uppercase tracking-wider">
                   ENTER
@@ -365,7 +365,7 @@ export const AiCenterPage: React.FC = () => {
 
           {/* Riscos & Gargalos Detectados */}
           {report && (
-            <Card className="bg-gradient-to-b from-brand-surface to-[#0e0f11] border-brand-border/60">
+            <Card className="bg-gradient-to-b from-brand-surface to-brand-bg border-brand-border/60">
               <CardHeader className="border-b border-brand-border/30 pb-3">
                 <div className="flex items-center gap-2 text-white">
                   <AlertTriangle size={16} className="text-amber-500 animate-pulse" />
@@ -394,7 +394,7 @@ export const AiCenterPage: React.FC = () => {
 
           {/* Sugestões de Otimização */}
           {report && (
-            <Card className="bg-gradient-to-b from-brand-surface to-[#0e0f11] border-brand-border/60">
+            <Card className="bg-gradient-to-b from-brand-surface to-brand-bg border-brand-border/60">
               <CardHeader className="border-b border-brand-border/30 pb-3">
                 <div className="flex items-center gap-2 text-white">
                   <Lightbulb size={16} className="text-blue-400" />

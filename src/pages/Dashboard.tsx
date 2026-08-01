@@ -286,17 +286,17 @@ export const DashboardPage: React.FC = () => {
                 <svg viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="w-full h-full overflow-visible">
                   <defs>
                     <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#22C55E" stopOpacity="0.18" />
-                      <stop offset="100%" stopColor="#22C55E" stopOpacity="0.00" />
+                      <stop offset="0%" stopColor="var(--color-brand-accent)" stopOpacity="0.18" />
+                      <stop offset="100%" stopColor="var(--color-brand-accent)" stopOpacity="0.00" />
                     </linearGradient>
                   </defs>
 
-                  <line x1="20" y1={paddingY} x2={svgWidth - 20} y2={paddingY} stroke="#1F2124" strokeWidth="0.5" strokeDasharray="3 3" />
-                  <line x1="20" y1={svgHeight / 2} x2={svgWidth - 20} y2={svgHeight / 2} stroke="#1F2124" strokeWidth="0.5" strokeDasharray="3 3" />
-                  <line x1="20" y1={svgHeight - paddingY} x2={svgWidth - 20} y2={svgHeight - paddingY} stroke="#1F2124" strokeWidth="0.5" />
+                  <line x1="20" y1={paddingY} x2={svgWidth - 20} y2={paddingY} stroke="var(--color-brand-border)" strokeWidth="0.5" strokeDasharray="3 3" />
+                  <line x1="20" y1={svgHeight / 2} x2={svgWidth - 20} y2={svgHeight / 2} stroke="var(--color-brand-border)" strokeWidth="0.5" strokeDasharray="3 3" />
+                  <line x1="20" y1={svgHeight - paddingY} x2={svgWidth - 20} y2={svgHeight - paddingY} stroke="var(--color-brand-border)" strokeWidth="0.5" />
 
                   <path d={areaD} fill="url(#chartGradient)" />
-                  <path d={pathD} fill="none" stroke="#22C55E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d={pathD} fill="none" stroke="var(--color-brand-accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
 
                   {points.map((p, idx) => (
                     <g key={idx} className="group">
@@ -304,14 +304,14 @@ export const DashboardPage: React.FC = () => {
                         cx={p.x}
                         cy={p.y}
                         r={3}
-                        fill="#0B0C0E"
-                        stroke="#22C55E"
+                        fill="var(--color-brand-surface)"
+                        stroke="var(--color-brand-accent)"
                         strokeWidth={1.5}
                       />
                       <text
                         x={p.x}
                         y={p.y - 8}
-                        fill="#8E939E"
+                        fill="var(--color-brand-text-muted)"
                         fontSize={8}
                         fontWeight="bold"
                         textAnchor="middle"
@@ -324,7 +324,7 @@ export const DashboardPage: React.FC = () => {
                 </svg>
               </div>
 
-              <div className="flex justify-between px-5 mt-2 text-[9px] text-[#525866] font-semibold font-mono select-none">
+              <div className="flex justify-between px-5 mt-2 text-[9px] text-brand-text-weak font-semibold font-mono select-none">
                 {chartDays.map((day, i) => (
                   <span key={i}>{day}</span>
                 ))}
@@ -334,7 +334,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         <div className="h-full">
-          <Card className="h-full bg-gradient-to-b from-brand-surface to-[#0e0f11] border-blue-500/10 hover:border-blue-500/30 flex flex-col justify-between transition-all duration-300">
+          <Card className="h-full bg-gradient-to-b from-brand-surface to-brand-bg border-blue-500/10 hover:border-blue-500/30 flex flex-col justify-between transition-all duration-300">
             <div>
               <CardHeader className="border-b-0 pb-0">
                 <div className="flex items-center gap-2 text-white">

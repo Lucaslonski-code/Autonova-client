@@ -155,7 +155,7 @@ export const ProductsPage: React.FC = () => {
             <TableSkeleton cols={5} rows={3} />
           ) : filteredProducts.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="w-12 h-12 rounded-full bg-[#18181b] border border-brand-border flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center mb-4">
                 <Package size={20} className="text-brand-text-muted" />
               </div>
               <h3 className="text-sm font-semibold text-white">Nenhum produto cadastrado</h3>
@@ -183,7 +183,7 @@ export const ProductsPage: React.FC = () => {
                     <TR key={prod.id}>
                       <TD>
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded bg-[#18181b] border border-brand-border flex items-center justify-center shrink-0">
+                          <div className="w-8 h-8 rounded bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
                             {prod.imageUrl ? (
                               <img src={prod.imageUrl} alt={prod.name} className="w-full h-full object-cover rounded" referrerPolicy="no-referrer" />
                             ) : (
@@ -273,7 +273,7 @@ export const ProductsPage: React.FC = () => {
 
           <div className="flex gap-6 py-2 border-y border-brand-border/40">
             <div className="flex items-center gap-2">
-              <input type="checkbox" id="highlight" {...register('highlight')} className="rounded bg-[#18181b] border-brand-border text-brand-accent focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5" />
+              <input type="checkbox" id="highlight" {...register('highlight')} className="rounded bg-brand-surface border-brand-border text-brand-accent focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5" />
               <label htmlFor="highlight" className="text-xs font-medium text-white cursor-pointer select-none">Colocar em destaque</label>
             </div>
           </div>

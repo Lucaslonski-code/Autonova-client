@@ -32,7 +32,7 @@ export const ToastContainer: React.FC = () => {
         <div
           key={toast.id}
           className={`
-            pointer-events-auto flex items-start gap-3.5 p-4 rounded-[16px] border bg-[#18181b] shadow-2xl 
+            pointer-events-auto flex items-start gap-3.5 p-4 rounded-[16px] border bg-brand-surface shadow-2xl 
             transition-all duration-200 ease-in-out
             ${borders[toast.type]}
           `}
